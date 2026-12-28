@@ -1,0 +1,61 @@
+plugins {
+    id 'java'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+
+version = '1.19.2-1.1.2'
+group = 'com.qqbridge'
+
+base {
+    // 交付物按版本命名：qqbridge-1.20.1-<mod版本>.jar
+    archivesName = 'qqbridge-1.19.2'
+}
+
+// 不锁定 toolchain：用当前 JDK(>=17) 运行 Gradle，强制产出 Java 17 字节码即可。
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.19.2'
+
+    // 本地测试用服务端（gradle runServer），仅开发验证，不影响打包
+    runs {
+        server {
+            workingDirectory project.file('run')
+            args '--nogui'
+        }
+    }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.19.2-43.3.13'
+}
+
+repositories {
+    // 国内镜像优先，加速依赖下载（构建机器网络对 Maven Central 直连很慢时尤其有效）
+    maven {
+        name = 'AliyunCentral'
+        url = 'https://maven.aliyun.com/repository/central'
+    }
+    mavenCentral()
+}
+
+jar {
+    // 按版本分目录输出：build/libs/1.20.1forge/qqbridge-1.20.1-<版本>.jar
+    destinationDirectory = layout.buildDirectory.dir('libs/1.19.2forge')
+    manifest {
+        attributes([
+                'Specification-Title'   : 'qqbridge',
+                'Specification-Version' : '1',
+                'Implementation-Title'  : 'QQBridge',
+                'Implementation-Version': project.version
+        ])
+    }
+}
+
+tasks.named('jar') {
+    finalizedBy 'reobfJar'
+}

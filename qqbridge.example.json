@@ -1,0 +1,25 @@
+{
+  "wsUrl": "ws://你的frp公网地址:端口",
+  "reconnectDelayMinSec": 5,
+  "reconnectDelayMaxSec": 60,
+  "commandPrefix": "/",
+  "allowedGroups": [
+    123456789
+  ],
+  "adminQQs": [
+    10001
+  ],
+  "allowPrivate": false,
+  "broadcastInGame": true,
+  "whitelistConfirmTimeoutSeconds": 120,
+  "watermark": "MayBegonia",
+  "restartSpamWindowSeconds": 60,
+  "restartSpamWarnAt": 3,
+  "restartSpamMuteSeconds": 3600,
+  "restartMode": "auto",
+  "restartDelaySeconds": 5,
+  "panelFallbackToGracefulStop": true,
+  "panelBaseUrl": "https://你的糖糕云面板地址",
+  "panelApiKey": "你的翼龙客户端API密钥",
+  "panelServerIdentifier": "面板URL里的服务器标识符"
+}

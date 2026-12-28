@@ -1,0 +1,28 @@
+# Gradle / 构建产物
+.gradle/
+build/
+out/
+run/
+run-test/
+logs/
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+
+# 本地运行数据（包含 QQ 令牌、群号、QQ 号等，禁止提交）
+config/
+qqbridge.json
+**/qqbridge.json
+**/config/qqbridge.json
+*.pem
+
+# 临时文件
+*.bak
+*.tmp

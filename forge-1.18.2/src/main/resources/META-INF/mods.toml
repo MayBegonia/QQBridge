@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="[40,)"
+license="MIT"
+showAsResourcePack=false
+
+[[mods]]
+modId="qqbridge"
+displayTest="IGNORE_ALL_VERSION"
+version="1.9.45"
+displayName="QQ Bridge"
+authors="MayBegonia"
+description='''Minecraft Forge 1.18.2 QQ 机器人桥接 Mod：
+通过 OneBot v11 (NapCat) 接入 QQ。
+命令：/白名单+确认(两步) /移除白名单 /签到 /余额 /劈 /状态 /帮助
+/重启服务器(防滥用) /ban /ban-ip /删除区块 /封禁物品(仅管理员)
+游戏内指令：/itemban <物品ID> 封禁、/itemban remove <ID> 解禁、/itemban list 列表
+（中文别名 /封禁物品、/解禁物品；需要 OP）；/suicide 自杀（所有人可用）
+仅在服务端使用。'''
+
+[[dependencies.qqbridge]]
+    modId="forge"
+    mandatory=true
+    versionRange="[40,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.qqbridge]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.18.2,1.19)"
+    ordering="NONE"
+    side="BOTH"
